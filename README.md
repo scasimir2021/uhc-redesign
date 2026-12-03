@@ -28,6 +28,27 @@ The navigation uses hash URLs (`#/...`) so deep linking works on static hosts su
 3. In repository **Settings → Pages**, set **Build and deployment → Deploy from a branch**, select `main` and `/ (root)`.
 4. Open the published `https://USERNAME.github.io/uhc-redesign/` URL and use the top navigation or the page-grid button to explore.
 
+## Publish a HostGator preview from Trio
+
+On pc-black, use the clean `gh-pages` checkout at `/home/user/uhc-redesign`:
+
+```bash
+git switch gh-pages
+git pull --ff-only origin gh-pages
+python3 tools/deploy_hostgator_preview.py
+python3 tools/deploy_hostgator_preview.py --publish
+```
+
+The first command checks the cPanel connection and shows the planned URL. The
+second uploads `index.html` and `assets/` into a new revision-named folder under
+the verified `uhcnursing.com` document root. It adds `noindex,nofollow` to the
+preview page and refuses to overwrite an existing preview. The API token is read
+from Trio's ignored vault on pc-black, never from this repository or the command
+line. This preview command does not change the current WordPress homepage.
+
+Review the printed preview URL in a browser before considering a live launch.
+The form and content checks under “Important before a public launch” still apply.
+
 ## Demo interactions
 
 - All primary navigation routes work without a server.
